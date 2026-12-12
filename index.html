@@ -394,8 +394,19 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
     var rank = talkCount>=40 ? "彼女の手の中" : talkCount>=20 ? "女王様のお気に入り" : talkCount>=8 ? "最前列のファン" : talkCount>=1 ? "客席のファン" : "はじめまして";
     trustLabel.textContent = "来訪"+visits+"回目／"+rank;
   }
+  var typeTimer=null;
+  function typeBalloon(text){
+    if(typeTimer) clearInterval(typeTimer);
+    var n=0;
+    balloon.textContent="";
+    typeTimer=setInterval(function(){
+      n++;
+      balloon.textContent=text.slice(0,n);
+      if(n>=text.length){ clearInterval(typeTimer); typeTimer=null; }
+    },32);
+  }
   function say(text){
-    balloon.textContent=text;
+    typeBalloon(text);
     talkCount++; localStorage.setItem(TKEY,String(talkCount)); updateTrust();
   }
   updateTrust();
@@ -457,7 +468,7 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
   document.getElementById("freeSend").addEventListener("click",sendFree);
   freeInput.addEventListener("keydown",function(e){ if(e.key==="Enter") sendFree(); });
 
-  balloon.textContent=greeting();
+  typeBalloon(greeting());
 
   function setMode(m){
     mode=m;
@@ -468,9 +479,9 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
       ? "いまは表のステージ。キラキラした微笑みで迎えてくれるよ。"
       : "いまは幕の裏側。女王様の本性が見える場所だよ。";
     clearFollow();
-    balloon.textContent = m==="front"
+    typeBalloon(m==="front"
       ? "エルヴィーです♡ よろしくお願いしますね。"
-      : "……見たのね。なら、もう客席には戻れないわよ。";
+      : "……見たのね。なら、もう客席には戻れないわよ。");
     updateClap();
   }
   btnFront.addEventListener("click",function(){ setMode("front"); });

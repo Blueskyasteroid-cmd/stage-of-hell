@@ -351,6 +351,7 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
   }
 ];
   var order=[], pos=0, shown=0, timer=null, auto=true, current=null;
+  var typeTimer=null, typing=false, fullText="";
   var lineEl=document.getElementById("stageLine");
   var meta=document.getElementById("lineMeta");
   var shareX=document.getElementById("shareX");
@@ -364,11 +365,21 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
     current=LINES[order[pos]]; pos++; shown++;
     lineEl.classList.remove("show"); lineEl.classList.add("hide");
     setTimeout(function(){
-      lineEl.textContent="「"+current.text+"」";
+      fullText="「"+current.text+"」";
       lineEl.classList.toggle("thorny", current.cat==="棘のある女王様");
       lineEl.classList.remove("hide");
       void lineEl.offsetWidth;
       lineEl.classList.add("show");
+      /* game-style typewriter */
+      if(typeTimer) clearInterval(typeTimer);
+      typing=true;
+      var n=0;
+      lineEl.textContent="";
+      typeTimer=setInterval(function(){
+        n++;
+        lineEl.textContent=fullText.slice(0,n);
+        if(n>=fullText.length){ clearInterval(typeTimer); typeTimer=null; typing=false; }
+      },55);
       meta.textContent=current.cat+"｜"+shown+" / "+LINES.length;
       var intro="「"+current.text+"」― エルヴィー・B・マドンナちゃんのステージ https://blueskyasteroid-cmd.github.io/stage-of-hell/stage.html #地獄のステージ";
       shareX.href="https://x.com/intent/post?text="+encodeURIComponent(intro);
@@ -377,7 +388,14 @@ border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135d
   function startAuto(){ stopAuto(); if(auto) timer=setInterval(show, 5600); }
   function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
   shuffle(); show(); startAuto();
-  function next(){ show(); startAuto(); }
+  function finishTyping(){
+    if(typeTimer) clearInterval(typeTimer);
+    typeTimer=null; typing=false; lineEl.textContent=fullText;
+  }
+  function next(){
+    if(typing){ finishTyping(); startAuto(); return; }
+    show(); startAuto();
+  }
   document.getElementById("nextBtn").addEventListener("click",next);
   var frame=document.getElementById("stageFrame");
   frame.addEventListener("click",next);
