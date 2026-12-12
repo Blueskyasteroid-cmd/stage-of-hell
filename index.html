@@ -32,6 +32,11 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#5b1396 0%,transparent 60%),radial-gradient(900px 600px at 0% 30%,#3d0a6e 0%,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 45%,#0d0119);color:var(--ink);font-family:var(--sans);line-height:1.85;overflow-x:hidden;transition:background .8s}
 body.backstage{background:radial-gradient(1200px 700px at 80% -10%,#6e0a2e 0%,transparent 60%),radial-gradient(900px 600px at 0% 30%,#3d0214 0%,transparent 55%),linear-gradient(180deg,#2b0212,#12000a 50%,#050005)}
+/* stained-glass backdrop supplied by Nakai */
+body::before{content:"";position:fixed;inset:0;z-index:0;background:url("bg.jpg") center top/cover no-repeat;opacity:.6;transition:filter .8s,opacity .8s;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,rgba(26,4,48,.62),rgba(16,2,34,.84) 55%,rgba(10,1,22,.92));pointer-events:none;transition:background .8s}
+body.backstage::before{filter:hue-rotate(-62deg) saturate(1.5) brightness(.72);opacity:.55}
+body.backstage::after{background:linear-gradient(180deg,rgba(43,2,18,.66),rgba(24,0,10,.86) 55%,rgba(8,0,4,.94))}
 ::selection{background:var(--rose);color:#fff}
 a{color:var(--cyan)}
 .sparkle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
