@@ -30,7 +30,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
 @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}88%{opacity:.7}100%{transform:translateY(112vh) rotate(300deg);opacity:0}}
 .twinkle i{position:absolute;color:#fff;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px #ffd98a,0 0 26px var(--pink)}
 @keyframes twinkle{0%,100%{opacity:.08;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(40deg)}}
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(18,2,38,.72);border-bottom:1px solid rgba(255,255,255,.12)}
+nav{position:relative;z-index:20;backdrop-filter:blur(14px);background:rgba(18,2,38,.72);border-bottom:1px solid rgba(255,255,255,.12)}
 nav .inner{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .brand{font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:.95rem;color:#fff;text-decoration:none}
 .brand small{display:block;font-family:var(--serif);letter-spacing:.35em;font-size:.62rem;color:var(--gold)}
