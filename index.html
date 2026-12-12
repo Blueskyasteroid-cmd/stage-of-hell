@@ -172,6 +172,16 @@ h1{background-size:200% 200%;animation:shimmer 6s ease-in-out infinite}
 .twinkle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .twinkle i{position:absolute;color:#fff;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px #ffd98a,0 0 26px var(--pink)}
 @keyframes twinkle{0%,100%{opacity:.08;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.35) rotate(40deg)}}
+
+/* BGM controls (scroll with the page, not fixed) */
+.bgm-box{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:26px auto 4px;
+padding:14px 22px;border-radius:999px;background:rgba(13,1,25,.55);border:1px solid rgba(255,217,138,.55);
+box-shadow:0 0 28px rgba(255,122,200,.35);max-width:560px}
+.bgm-btn{cursor:pointer;border-radius:999px;padding:10px 22px;font-family:var(--sans);font-weight:900;font-size:.98rem;
+border:2px solid rgba(255,255,255,.8);color:#fff;background:linear-gradient(135deg,#ff7ac8,#8b3dff)}
+.bgm-box label{font-weight:700;color:var(--gold);font-size:.9rem}
+.bgm-box input[type=range]{width:150px;accent-color:#ff2e7e}
+.bgm-vol{font-weight:900;min-width:3.2em;text-align:left}
 </style>
 </head>
 <body>
@@ -224,6 +234,14 @@ h1{background-size:200% 200%;animation:shimmer 6s ease-in-out infinite}
       <a class="page-btn" href="history.html"><small>HISTORY</small>✦ ヒストリー ✦</a>
       <a class="page-btn stage-link" href="stage.html"><small>STAGE</small>👑 ステージ 👑</a>
     </div>
+
+    <div class="bgm-box">
+      <button class="bgm-btn" id="bgmToggle" type="button">♪ BGMを流す</button>
+      <label for="bgmVolume">音量</label>
+      <input id="bgmVolume" type="range" min="0" max="100" step="1" value="50" aria-label="BGMの音量">
+      <span class="bgm-vol" id="bgmVolLabel">50%</span>
+    </div>
+    <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
   </header>
 
 
@@ -534,6 +552,65 @@ h1{background-size:200% 200%;animation:shimmer 6s ease-in-out infinite}
       ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); done();
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* BGM: loop, initial volume 50%, Web Audio gain so the slider works on iPhone too. */
+  var audio=document.getElementById("bgm");
+  var btn=document.getElementById("bgmToggle");
+  var slider=document.getElementById("bgmVolume");
+  var label=document.getElementById("bgmVolLabel");
+  if(!audio||!btn||!slider) return;
+  var VKEY="stage-of-hell-bgm-volume", OKEY="stage-of-hell-bgm-off";
+  var vol=parseInt(localStorage.getItem(VKEY)||"50",10);
+  if(isNaN(vol)) vol=50;
+  vol=Math.max(0,Math.min(100,vol));
+  slider.value=vol; label.textContent=vol+"%";
+  var ctx=null, gain=null, userOff=localStorage.getItem(OKEY)==="1";
+  function ensureGain(){
+    if(ctx) { if(ctx.state==="suspended") ctx.resume(); return; }
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      ctx=new AC();
+      var src=ctx.createMediaElementSource(audio);
+      gain=ctx.createGain();
+      gain.gain.value=vol/100;
+      src.connect(gain); gain.connect(ctx.destination);
+    }catch(e){ ctx=null; gain=null; }
+  }
+  function applyVolume(){
+    vol=parseInt(slider.value,10)||0;
+    label.textContent=vol+"%";
+    localStorage.setItem(VKEY,String(vol));
+    audio.volume=vol/100;
+    if(gain) gain.gain.value=vol/100;
+  }
+  audio.volume=vol/100;
+  slider.addEventListener("input",applyVolume);
+  function updateBtn(){ btn.textContent=audio.paused ? "♪ BGMを流す" : "♪ BGMを止める"; }
+  function play(){
+    ensureGain(); applyVolume();
+    var p=audio.play();
+    if(p&&p.catch) p.catch(function(){});
+    setTimeout(updateBtn,80);
+  }
+  btn.addEventListener("click",function(){
+    if(audio.paused){ userOff=false; localStorage.removeItem(OKEY); play(); }
+    else { userOff=true; localStorage.setItem(OKEY,"1"); audio.pause(); updateBtn(); }
+  });
+  audio.addEventListener("play",updateBtn);
+  audio.addEventListener("pause",updateBtn);
+  if(!userOff){
+    play();
+    var kick=function(){ if(!userOff&&audio.paused) play(); };
+    document.addEventListener("pointerdown",kick);
+    document.addEventListener("keydown",kick);
+  }
+  updateBtn();
 })();
 </script>
 </body>
