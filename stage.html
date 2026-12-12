@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAGE｜ステージ｜STAGE OF HELL｜エルヴィー・B・マドンナちゃん</title>
+<meta name="description" content="エルヴィー・B・マドンナちゃんのステージ。紫、水色、ピンク、青の光がふんわり巡る中で、清楚な微笑みと棘のある女王様のセリフ50種類が浮かび上がる。">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/stage-of-hell/stage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STAGE｜ステージ｜STAGE OF HELL">
+<meta property="og:description" content="4色の光が巡るステージで、エルヴィー・B・マドンナちゃんのセリフ50種類が浮かび上がる。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/stage-of-hell/stage.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/stage-of-hell/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a0650">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff7ff;--muted:#e7d7ff;--pink:#ff7ac8;--rose:#ff2e7e;--violet:#8b3dff;--gold:#ffd98a;
+--serif:"Shippori Mincho",serif;--sans:"Zen Kaku Gothic New",sans-serif;--display:"Cinzel",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.85;overflow-x:hidden;
+background:radial-gradient(1000px 640px at 80% -10%,#5b1396 0%,transparent 60%),linear-gradient(180deg,#2a0650,#160326 50%,#0d0119)}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:url("bg.jpg") center top/cover no-repeat;opacity:.45;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,rgba(26,4,48,.7),rgba(10,1,22,.92));pointer-events:none}
+.sparkle,.twinkle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sparkle i{position:absolute;top:-4vh;color:#fff;opacity:0;animation:fall linear infinite;text-shadow:0 0 12px var(--pink)}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}88%{opacity:.7}100%{transform:translateY(112vh) rotate(300deg);opacity:0}}
+.twinkle i{position:absolute;color:#fff;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px #ffd98a,0 0 26px var(--pink)}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(40deg)}}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(18,2,38,.72);border-bottom:1px solid rgba(255,255,255,.12)}
+nav .inner{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:.95rem;color:#fff;text-decoration:none}
+.brand small{display:block;font-family:var(--serif);letter-spacing:.35em;font-size:.62rem;color:var(--gold)}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:700;padding:6px 10px;border-radius:999px}
+.wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:34px 18px 80px;text-align:center}
+.kicker{letter-spacing:.5em;font-size:.78rem;color:var(--gold);font-weight:700}
+h1{font-family:var(--display);font-size:clamp(2.6rem,10vw,5.4rem);line-height:1.02;margin:.15em 0 .05em;font-weight:900;
+background:linear-gradient(180deg,#fff 15%,#ffd7f2 45%,#ff7ac8 75%,#8b3dff);background-size:200% 200%;
+-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(255,46,126,.5));
+animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+.jp-title{font-family:var(--serif);font-size:clamp(1.1rem,4vw,1.7rem);letter-spacing:.55em;text-indent:.55em}
+.lead{color:var(--muted);max-width:680px;margin:16px auto 28px}
+/* stage picture: only Elvie's line floats over it, nothing else */
+.stage-frame{position:relative;z-index:3;margin:0 auto;width:min(560px,94vw);aspect-ratio:9/16;max-height:82vh;
+border-radius:26px;overflow:hidden;border:3px solid rgba(255,255,255,.8);
+box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 70px rgba(255,122,200,.55),0 0 130px rgba(139,61,255,.45);cursor:pointer;background:#e9d5ff}
+.stage-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:colorLoop 28s ease-in-out infinite}
+.stage-frame img:nth-child(1){animation-delay:0s}
+.stage-frame img:nth-child(2){animation-delay:7s}
+.stage-frame img:nth-child(3){animation-delay:14s}
+.stage-frame img:nth-child(4){animation-delay:21s}
+@keyframes colorLoop{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}25%{opacity:1}33%{opacity:0;transform:scale(1.1)}100%{opacity:0}}
+.stage-line{position:absolute;left:8%;right:8%;top:42%;transform:translateY(-50%);z-index:4;
+font-family:var(--serif);font-weight:800;font-size:clamp(1.35rem,5.6vw,2.15rem);line-height:1.65;color:#3d0a5e;
+text-shadow:0 0 18px rgba(255,255,255,.95),0 0 42px rgba(255,255,255,.9),0 2px 0 rgba(255,255,255,.8);pointer-events:none}
+.stage-line.thorny{color:#7a0a2e}
+.stage-line.show{animation:floatUp 1.6s ease both}
+@keyframes floatUp{0%{opacity:0;transform:translateY(calc(-50% + 34px)) scale(.97);filter:blur(6px)}
+55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+.stage-line.hide{transition:opacity .7s,filter .7s;opacity:0;filter:blur(6px)}
+.controls{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.ctl{cursor:pointer;border-radius:999px;padding:13px 26px;font-family:var(--sans);font-weight:900;font-size:1rem;
+border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.1);color:#fff}
+.ctl.main{background:linear-gradient(135deg,#ff7ac8,#ff2e7e 55%,#8b3dff);border-color:#fff;box-shadow:0 14px 38px rgba(255,46,126,.5)}
+.meta{color:var(--gold);font-weight:700;letter-spacing:.12em}
+.page-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:48px 0 6px}
+.page-btn{position:relative;overflow:hidden;text-decoration:none;color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.14em;
+padding:18px 40px;border-radius:999px;border:2px solid rgba(255,255,255,.75);
+background:linear-gradient(135deg,#ff7ac8,#8b3dff 60%,#3d9bff);box-shadow:0 16px 44px rgba(255,46,126,.5),0 0 34px rgba(255,217,138,.45)}
+.page-btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+.page-btn small{display:block;font-size:.68rem;letter-spacing:.4em;color:#ffe9f7}
+footer{color:var(--muted);margin-top:70px;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="sparkle" id="sparkle" aria-hidden="true"></div>
+<div class="twinkle" id="twinkle" aria-hidden="true"></div>
+<nav>
+  <div class="inner">
+    <a class="brand" href="index.html">STAGE OF HELL<small>地獄のステージ</small></a>
+    <div class="navlinks">
+      <a href="index.html">トップ</a>
+      <a href="history.html">ヒストリー</a>
+      <a href="stage.html">ステージ</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <div class="kicker">✦ QUEENS LEADER &amp; CENTER ✦</div>
+  <h1>STAGE</h1>
+  <div class="jp-title">ステージ</div>
+  <p class="lead">紫、水色、ピンク、青。光の色がふんわり巡るステージの真ん中に、エルヴィー・B・マドンナちゃんのセリフが浮かび上がるよ。清楚な微笑みも、棘のある女王様の言葉も、全50種類。絵を押しても次のセリフに進むよ。</p>
+
+  <div class="stage-frame" id="stageFrame" role="button" tabindex="0" aria-label="ステージ。押すと次のセリフ">
+    <img src="stage-purple.jpg" alt="">
+    <img src="stage-cyan.jpg" alt="">
+    <img src="stage-pink.jpg" alt="">
+    <img src="stage-blue.jpg" alt="">
+    <div class="stage-line" id="stageLine" aria-live="polite"></div>
+  </div>
+
+  <div class="controls">
+    <span class="meta" id="lineMeta"></span>
+  </div>
+  <div class="controls">
+    <button class="ctl main" id="nextBtn" type="button">✦ 次のセリフ ✦</button>
+    <button class="ctl" id="pauseBtn" type="button">自動を止める</button>
+    <button class="ctl" id="copyBtn" type="button">セリフをコピー</button>
+    <a class="ctl" id="shareX" href="#" target="_blank" rel="noopener" style="text-decoration:none">Xでシェア</a>
+  </div>
+
+  <div class="page-btns">
+    <a class="page-btn" href="index.html"><small>TOP</small>✦ トップへ ✦</a>
+    <a class="page-btn" href="history.html"><small>HISTORY</small>✦ ヒストリーへ ✦</a>
+  </div>
+
+  <footer>
+    <p>👑 STAGE OF HELL｜地獄のステージ<br>全ては彼女の手の中。</p>
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* Voice spec: first person 私. Sweet lines polite with ♡; thorny lines queen-like commands. 50 lines total. */
+  var LINES = [
+  {
+    "cat": "清楚な微笑み",
+    "text": "エルヴィーです♡ よろしくお願いしますね。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "みなさんの笑顔が、私のいちばんの宝物です♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "今日も会いに来てくれて、ありがとうございます♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "私の歌で、少しでも元気になってもらえたら嬉しいです。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "かわいいものと、あまいものが大好きです♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "ふわふわしたものに囲まれると、ほっとしますね。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "メンバーのみんなは、私の大切な家族みたいな存在です♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "ファンのみなさんの応援が、私の力になっています。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "少しドジな私ですが、温かく見守ってくださいね♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "今日のステージも、心を込めてお届けします。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "みなさんと過ごす時間が、私は大好きです♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "疲れた日は、私の歌を思い出してくださいね。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "やさしい人が、私の好きなタイプです♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "キラキラしたステージで、みなさんに会えるのが幸せです。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "私はいつでも、みなさんの味方ですよ♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "あまいものを食べると、笑顔になれますよね。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "今日も素敵な一日になりますように♡"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "みなさんの拍手が聞こえると、胸が温かくなります。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "クイーンズのリーダーとして、みんなを引っ張っていきますね。"
+  },
+  {
+    "cat": "清楚な微笑み",
+    "text": "私の微笑みで、みなさんを包めたらいいな♡"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私のステージに、文句があるの？"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "完璧じゃないものが、私の隣に立つ資格なんてないの。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私はお姫様扱いされて当然の存在よ。異論は認めない。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "見た目を磨く努力もできないなら、私の前に立たないで。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "あんたの視線は、私のものよ。ほかを向くのは禁止。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "うそつきは大嫌い。私の前では全部お見通しよ。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "言い訳してる暇があるなら、鏡の前に立ちなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私の基準に届かないなら、客席の端で見てなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "女王様で何が悪いの？ 私が中心、それで決まりよ。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "中途半端が一番みっともないの。やるなら徹底的にやりなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私より目立とうなんて、百年早いの。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "疲れた顔は私の前では禁止。笑顔を作りなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "あんたは私の手の中。もう逃げられないわよ。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私の命令は絶対。返事は「はい」だけでいいの。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "かわいくない言い訳は聞きたくないの。結果を見せなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私のステージは私のもの。照明も拍手も、私が決めるの。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "サボるなんて許さない。私がこれだけやってるんだから。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "あんたの忠誠、認めてあげる。光栄に思いなさい。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "私の前で取り繕うなんて無駄よ。本性は見えてるの。"
+  },
+  {
+    "cat": "棘のある女王様",
+    "text": "楽屋の空気は私次第。機嫌を損ねないように気をつけなさい。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "冠は、誰よりも練習した者だけが被れるの。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "私は朝4時から練習してるの。努力は裏切らないわ。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "自信は練習で作るもの。私が証明してるでしょう？"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "納得いくまで、同じ振りを何十回でも繰り返すの。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "真面目に積み重ねた日々が、私をセンターにしたの。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "自分にも甘くないから、私は女王様でいられるの。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "昨日の私を超えること。それが私のルールよ。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "地味な基礎練習を、一日も欠かしたことはないの。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "ステージの完成度だけは、誰にも負けないわ。"
+  },
+  {
+    "cat": "努力と誇り",
+    "text": "全ては私の手の中。だからこそ、私は努力をやめないの。"
+  }
+];
+  var order=[], pos=0, shown=0, timer=null, auto=true, current=null;
+  var lineEl=document.getElementById("stageLine");
+  var meta=document.getElementById("lineMeta");
+  var shareX=document.getElementById("shareX");
+  function shuffle(){
+    order=LINES.map(function(_,i){return i;});
+    for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+    pos=0; shown=0;
+  }
+  function show(){
+    if(pos>=order.length) shuffle();
+    current=LINES[order[pos]]; pos++; shown++;
+    lineEl.classList.remove("show"); lineEl.classList.add("hide");
+    setTimeout(function(){
+      lineEl.textContent="「"+current.text+"」";
+      lineEl.classList.toggle("thorny", current.cat==="棘のある女王様");
+      lineEl.classList.remove("hide");
+      void lineEl.offsetWidth;
+      lineEl.classList.add("show");
+      meta.textContent=current.cat+"｜"+shown+" / "+LINES.length;
+      var intro="「"+current.text+"」― エルヴィー・B・マドンナちゃんのステージ https://blueskyasteroid-cmd.github.io/stage-of-hell/stage.html #地獄のステージ";
+      shareX.href="https://x.com/intent/post?text="+encodeURIComponent(intro);
+    }, shown===1 ? 60 : 650);
+  }
+  function startAuto(){ stopAuto(); if(auto) timer=setInterval(show, 5600); }
+  function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
+  shuffle(); show(); startAuto();
+  function next(){ show(); startAuto(); }
+  document.getElementById("nextBtn").addEventListener("click",next);
+  var frame=document.getElementById("stageFrame");
+  frame.addEventListener("click",next);
+  frame.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); next(); } });
+  var pauseBtn=document.getElementById("pauseBtn");
+  pauseBtn.addEventListener("click",function(){
+    auto=!auto;
+    pauseBtn.textContent=auto ? "自動を止める" : "自動で流す";
+    if(auto) startAuto(); else stopAuto();
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    if(!current) return;
+    var btn=this, text="「"+current.text+"」― エルヴィー・B・マドンナちゃん";
+    function done(){ btn.textContent="コピーしたよ♡"; setTimeout(function(){btn.textContent="セリフをコピー";},2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); done(); }
+  });
+  var sp=document.getElementById("sparkle");
+  for(var i=0;i<90;i++){ var s=document.createElement("i"); s.textContent=i%3===0?"♡":"✦";
+    s.style.left=(Math.random()*100)+"vw"; s.style.fontSize=(10+Math.random()*16)+"px";
+    s.style.animationDuration=(7+Math.random()*9)+"s"; s.style.animationDelay=(-Math.random()*12)+"s"; sp.appendChild(s); }
+  var tw=document.getElementById("twinkle");
+  for(var k=0;k<70;k++){ var t=document.createElement("i"); t.textContent=k%4===0?"♡":"✦";
+    t.style.left=(Math.random()*100)+"vw"; t.style.top=(Math.random()*100)+"vh";
+    t.style.fontSize=(8+Math.random()*20)+"px"; t.style.animationDelay=(-Math.random()*3)+"s";
+    t.style.animationDuration=(1.8+Math.random()*2.4)+"s"; tw.appendChild(t); }
+})();
+</script>
+</body>
+</html>

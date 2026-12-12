@@ -68,7 +68,7 @@ body.backstage h1{background:linear-gradient(180deg,#fff 10%,#ffc2d1 40%,#ff2e4d
 @media(max-width:840px){.hero-grid{grid-template-columns:1fr}}
 .main-art{position:relative;border-radius:26px;padding:12px;background:linear-gradient(160deg,rgba(255,217,138,.9),rgba(255,46,126,.65),rgba(139,61,255,.8));box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 70px rgba(255,46,126,.35)}
 .main-art img{display:block;width:100%;height:auto;border-radius:18px}
-.main-art figcaption{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(13,1,25,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 16px;font-family:var(--serif)}
+.main-art figcaption{margin-top:12px;background:rgba(13,1,25,.72);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 16px;font-family:var(--serif)}
 .main-art figcaption b{font-size:1.12rem;letter-spacing:.08em}
 .main-art figcaption span{display:block;font-size:.85rem;color:var(--muted)}
 .strings{position:absolute;inset:-70px 0 auto 0;height:70px;pointer-events:none}
@@ -156,21 +156,37 @@ footer .crown{font-size:1.6rem}
 .only-back{display:none}
 body.backstage .only-back{display:inline}
 body.backstage .only-front{display:none}
+
+/* extra kirakira */
+h1{background-size:200% 200%;animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+.sec-head h2{text-shadow:0 0 22px rgba(255,122,200,.75),0 0 46px rgba(139,61,255,.6)}
+.card,.face,.time-card{box-shadow:0 0 0 1px rgba(255,255,255,.05),0 14px 44px rgba(0,0,0,.45),0 0 34px rgba(255,122,200,.16)}
+.page-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:44px 0 6px}
+.page-btn{position:relative;overflow:hidden;text-decoration:none;color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.14em;padding:18px 40px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:linear-gradient(135deg,#ff7ac8,#8b3dff 60%,#3d9bff);box-shadow:0 16px 44px rgba(255,46,126,.5),0 0 34px rgba(255,217,138,.45);transition:transform .2s}
+.page-btn.stage-link{background:linear-gradient(135deg,#ffd98a,#ff2e7e 55%,#8b3dff)}
+.page-btn:hover{transform:translateY(-3px) scale(1.03)}
+.page-btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+.page-btn small{display:block;font-size:.68rem;letter-spacing:.4em;color:#ffe9f7}
+.twinkle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.twinkle i{position:absolute;color:#fff;animation:twinkle 2.6s ease-in-out infinite;text-shadow:0 0 14px #ffd98a,0 0 26px var(--pink)}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.35) rotate(40deg)}}
 </style>
 </head>
 <body>
 <div class="curtain" id="curtain" aria-hidden="true"><div></div><div></div></div>
 <div class="sparkle" id="sparkle" aria-hidden="true"></div>
+<div class="twinkle" id="twinkle" aria-hidden="true"></div>
 
 <nav>
   <div class="inner">
     <a class="brand" href="#top">STAGE OF HELL<small>地獄のステージ</small></a>
     <div class="navlinks">
-      <a href="#faces">二つの顔</a>
-      <a href="#profile">プロフィール</a>
+      <a href="history.html">ヒストリー</a>
+      <a href="stage.html">ステージ</a>
       <a href="#talk">エルヴィーと話す</a>
-      <a href="#effort">努力の記録</a>
-      <a href="#gallery">設定資料</a>
+      <a href="#applause">拍手</a>
     </div>
   </div>
 </nav>
@@ -204,76 +220,13 @@ body.backstage .only-front{display:none}
         <p class="mode-note" id="modeNote">いまは表のステージ。キラキラした微笑みで迎えてくれるよ。</p>
       </div>
     </div>
+    <div class="page-btns">
+      <a class="page-btn" href="history.html"><small>HISTORY</small>✦ ヒストリー ✦</a>
+      <a class="page-btn stage-link" href="stage.html"><small>STAGE</small>👑 ステージ 👑</a>
+    </div>
   </header>
 
-  <section id="faces">
-    <div class="sec-head">
-      <div class="en">TWO FACES</div>
-      <h2>二つの顔</h2>
-      <p>同じ微笑みでも、見る場所が変われば意味が変わる。客席から見るエルヴィーと、楽屋で見るエルヴィー。</p>
-    </div>
-    <div class="faces">
-      <article class="face front">
-        <div class="label">ON STAGE</div>
-        <h3>表のエルヴィー</h3>
-        <ul>
-          <li><b>清楚系でお淑やか</b>な大和撫子。めちゃくちゃいい子</li>
-          <li>一部ではナンバーワン。<b>母であり女神</b>と呼ばれる</li>
-          <li>好きなものは、かわいいもの・あまいもの・ふわふわしたもの</li>
-          <li>ファンのみなさんとメンバーのみんなが大好き、と言う</li>
-          <li>少しドジな一面があって、そこも愛されている</li>
-          <li>タレ目でキラキラした瞳。落ち着く色が似合う</li>
-        </ul>
-        <div class="quote">「みなさんの笑顔が、私のいちばんの宝物です♡」</div>
-      </article>
-      <article class="face back">
-        <div class="label">BACKSTAGE</div>
-        <h3>裏のエルヴィー</h3>
-        <ul>
-          <li><b>女王様気質</b>。お姫様扱いされて当然だと思っている</li>
-          <li><b>ルッキズム思想が強い</b>。見た目の基準は絶対に曲げない</li>
-          <li>メンバーにはパワハラ・モラハラ・暴言・暴力の激ヤバヒステリック</li>
-          <li>性格はめちゃくちゃ悪い。楽屋の空気は彼女次第で凍る</li>
-          <li>嫌いなものは、にがいものと、うそつき</li>
-          <li>それでもステージの完成度だけは、誰より本気</li>
-        </ul>
-        <div class="quote">「完璧じゃないものが、私の隣に立つ資格なんてないの」</div>
-      </article>
-    </div>
-    <div class="effort">
-      ただし、忘れてはいけない。<br>
-      エルヴィーは<b>努力家で真面目</b>で、彼女自身もハードなほどに<b>超努力家</b>。<br>
-      女王様の冠は、誰よりも練習した者だけが被れる。
-    </div>
-  </section>
 
-  <section id="profile">
-    <div class="sec-head">
-      <div class="en">PROFILE</div>
-      <h2>プロフィール</h2>
-      <p>名前の由来は、さまざまな「世界一」のアーティストの名の一部。エルヴィス、ビートルズ、BTS、そしてマドンナ。</p>
-    </div>
-    <div class="profile-grid">
-      <img src="elvie-sheet-2.jpg" alt="エルヴィー・B・マドンナちゃんの設定資料。羊の角、紫のドレスでマイクを持つ全身イラストと手書きメモ">
-      <div class="card">
-        <table>
-          <tr><th>フルネーム</th><td><b>エルヴィー・B・マドンナちゃん</b></td></tr>
-          <tr><th>所属</th><td>アイドルグループ<b>「クイーンズ」</b>のリーダー＆センター</td></tr>
-          <tr><th>立場</th><td>地獄級のアイドル／第一部のラスボス</td></tr>
-          <tr><th>年齢</th><td>15,999歳</td></tr>
-          <tr><th>身長</th><td>2.9m（本当は20m）</td></tr>
-          <tr><th>体重</th><td>塔0.5基分（本当は10基分）</td></tr>
-          <tr><th>体温</th><td>すこし高め（37〜38℃）</td></tr>
-          <tr><th>見た目</th><td>茶髪のサラサラ直毛ボブ、羊の巻き角、タレ目でキラキラした瞳、安産型</td></tr>
-          <tr><th>好きなもの</th><td>かわいいもの、あまいもの、ふわふわしたもの、ファンのみんな、メンバーのみんな</td></tr>
-          <tr><th>好きなタイプ</th><td>やさしい人♡</td></tr>
-          <tr><th>嫌いなもの</th><td>にがいもの、うそつき</td></tr>
-          <tr><th>表の性格</th><td>清楚、お淑やか、大和撫子、母であり女神、少しドジ</td></tr>
-          <tr><th>裏の性格</th><td>女王様気質、ルッキズム、激ヤバヒステリック。ただし真面目な超努力家</td></tr>
-        </table>
-      </div>
-    </div>
-  </section>
 
   <section id="talk">
     <div class="sec-head">
@@ -314,38 +267,9 @@ body.backstage .only-front{display:none}
     </div>
   </section>
 
-  <section id="effort">
-    <div class="sec-head">
-      <div class="en">HER EFFORT</div>
-      <h2>女王様の努力の記録</h2>
-      <p>性格は激ヤバでも、努力だけは本物。彼女がセンターに立てるのは、偶然じゃない。</p>
-    </div>
-    <div class="timeline">
-      <article class="time-card"><div class="t">04:00</div><h3>起床と身支度</h3><p>誰より早く起きて、髪も肌も衣装も完璧に整える。ルッキズムの基準は、まず自分に課す。</p></article>
-      <article class="time-card"><div class="t">06:00</div><h3>基礎練習</h3><p>発声、体幹、ステップの反復。地味な練習を一日も欠かさない真面目さ。</p></article>
-      <article class="time-card"><div class="t">10:00</div><h3>全体リハーサル</h3><p>メンバーの立ち位置と表情まで細かく指示する。ここで楽屋の空気が凍ることもある。</p></article>
-      <article class="time-card"><div class="t">15:00</div><h3>自主練</h3><p>みんなが休む時間も一人で鏡の前。納得いくまで同じ振りを何十回も繰り返す。</p></article>
-      <article class="time-card"><div class="t">19:00</div><h3>本番</h3><p>幕が開けば、清楚でお淑やかな大和撫子。母であり女神の微笑みで客席を包む。</p></article>
-      <article class="time-card"><div class="t">23:00</div><h3>反省と記録</h3><p>その日のステージを振り返ってノートに書く。明日はもっと完璧に。その執念が地獄級。</p></article>
-    </div>
-  </section>
 
-  <section id="gallery">
-    <div class="sec-head">
-      <div class="en">SETTING SHEETS</div>
-      <h2>設定資料</h2>
-      <p>エルヴィーの原点。画像を押すと大きく見られるよ。</p>
-    </div>
-    <div class="gallery">
-      <figure>
-        <img src="elvie-sheet-1.jpg" alt="エルヴィーの設定資料その1。地獄級のアイドル、第一部のラスボスと書かれた手書きノート" data-zoom>
-        <figcaption><b>設定資料 1</b>｜地獄級のアイドル、第一部のラスボス。好きなもの、体温、タレ目の瞳のアップまで。</figcaption>
-      </figure>
-      <figure>
-        <img src="elvie-sheet-2.jpg" alt="エルヴィーの設定資料その2。名前の由来、身長、好きなものと嫌いなものが書かれた手書きメモ" data-zoom>
-        <figcaption><b>設定資料 2</b>｜名前の由来は「世界一」のアーティストたち。身長2.9m、15,999歳。</figcaption>
-      </figure>
-    </div>
+
+  <section id="share">
     <div class="share">
       <a id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
       <button id="copyIntro" type="button">紹介文をコピー</button>
@@ -358,7 +282,6 @@ body.backstage .only-front{display:none}
   </footer>
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-label="画像を大きく表示"><img id="lightboxImg" alt=""></div>
 
 <script>
 (function(){
@@ -574,7 +497,7 @@ body.backstage .only-front{display:none}
 
   /* sparkles */
   var sp=document.getElementById("sparkle");
-  for(var i=0;i<36;i++){
+  for(var i=0;i<90;i++){
     var s=document.createElement("i");
     s.textContent = i%3===0 ? "♡" : "✦";
     s.style.left=(Math.random()*100)+"vw";
@@ -584,17 +507,18 @@ body.backstage .only-front{display:none}
     sp.appendChild(s);
   }
 
+
+  var tw=document.getElementById("twinkle");
+  if(tw){ for(var k=0;k<70;k++){ var t=document.createElement("i"); t.textContent=k%4===0?"♡":"✦";
+    t.style.left=(Math.random()*100)+"vw"; t.style.top=(Math.random()*100)+"vh";
+    t.style.fontSize=(8+Math.random()*20)+"px"; t.style.animationDelay=(-Math.random()*3)+"s";
+    t.style.animationDuration=(1.8+Math.random()*2.4)+"s"; tw.appendChild(t); } }
+
   /* curtain */
   window.addEventListener("load",function(){
     setTimeout(function(){ document.getElementById("curtain").classList.add("open"); },350);
   });
 
-  /* lightbox */
-  var lb=document.getElementById("lightbox"), lbImg=document.getElementById("lightboxImg");
-  document.querySelectorAll("[data-zoom]").forEach(function(img){
-    img.addEventListener("click",function(){ lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add("show"); });
-  });
-  lb.addEventListener("click",function(){ lb.classList.remove("show"); });
 
   /* share */
   var intro="清楚でお淑やかな大和撫子のセンター、その裏側では全ては彼女の手の中。エルヴィー・B・マドンナちゃんの地獄のステージ「STAGE OF HELL」👑 https://blueskyasteroid-cmd.github.io/stage-of-hell/ #地獄のステージ";
